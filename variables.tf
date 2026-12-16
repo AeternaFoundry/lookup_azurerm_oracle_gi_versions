@@ -21,11 +21,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.oracle_gi_versions_lookup : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.oracle_gi_versions_lookup : (
         v.shape == null || (contains(["ExaDbXS", "Exadata.X9M", "Exadata.X11M"], v.shape))
       )
     ])
-    error_message = "must be one of: ExaDbXS, Exadata.X9M, Exadata.X11M"
+    error_message = "must be one of: \"ExaDbXS\", \"Exadata.X9M\", \"Exadata.X11M\""
   }
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
